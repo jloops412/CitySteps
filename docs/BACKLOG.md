@@ -4,7 +4,9 @@ Priority legend: P0 blocker, P1 next, P2 important, P3 later, HOLD intentional d
 
 ## P0 — Foundation
 
-- [ ] Validate Godot 4.7.1 project opens/runs on Windows.
+- [x] Supersede Godot/Windows runtime validation with CSD-021 mobile-first web architecture.
+- [x] Establish React/TypeScript/Vite workspace and isolated deterministic simulation package.
+- [x] Add installable offline-capable PWA shell and responsive mobile/desktop layout.
 - [ ] Finalize pack schema validation beyond initial minimum.
 - [ ] Implement canonical IDs and semantic pack versioning.
 - [ ] Implement deterministic SimulationClock tests.
@@ -14,34 +16,34 @@ Priority legend: P0 blocker, P1 next, P2 important, P3 later, HOLD intentional d
 
 ## P0 — Region Builder spike
 
-- [ ] Define Pittsburgh prototype bounding polygon.
-- [ ] Download/record an approved OSM PBF snapshot (not public runtime tiles).
+- [x] Define compact Pittsburgh prototype bounds for Brookline / Dormont / Beechview.
+- [x] Download/record a compact approved 2026-08-10 OSM snapshot (not public runtime tiles).
 - [ ] Build Pyrosm extraction: roads, buildings, natural/water, land use, POIs, boundaries.
 - [ ] Add local/authoritative Pittsburgh neighborhood/municipality GIS evaluation.
 - [ ] Evaluate Overture buildings/divisions/places as supplemental coverage.
-- [ ] Add CRS transform and region-local meter coordinates.
+- [x] Preserve source WGS84 coordinates and declare prototype projected CRS/routing origin.
 - [ ] Generate travel graph.
 - [ ] Acquire/test USGS elevation and generate terrain tile.
-- [ ] Create procedural road mesh prototype.
-- [ ] Create procedural building massing prototype.
-- [ ] Generate attribution/source manifest.
+- [x] Render real road geometry in MapLibre from the local Region Pack snapshot.
+- [x] Render real building footprints with lightweight web massing/style.
+- [x] Generate attribution/source manifest.
 - [ ] Add geometry/graph QA.
 
 ## P1 — Core gameplay prototype
 
-- [ ] Calendar/day planner/time acceleration.
-- [ ] Player character definition/state.
-- [ ] Character location + click-to-travel.
-- [ ] Money ledger.
-- [ ] Housing/rent/bills.
-- [ ] Basic wellbeing/energy.
-- [ ] Food/basic shopping abstraction.
-- [ ] Employment system with 3 prototype jobs.
-- [ ] Commute/travel time as job cost.
-- [ ] Opportunity Director v0.
-- [ ] Relationship v0.
-- [ ] One recovery/support path.
-- [ ] Weekly Life Story recap.
+- [x] Calendar/day planner/time acceleration.
+- [x] Player character definition/state.
+- [x] Character location + tap/click-to-travel.
+- [x] Money ledger.
+- [x] Housing/rent/bills.
+- [x] Basic wellbeing/energy.
+- [x] Food/basic shopping abstraction.
+- [x] Employment system with 3 prototype jobs.
+- [x] Commute/travel time as job cost.
+- [x] Opportunity Director v0.
+- [x] Relationship v0.
+- [x] One recovery/support path.
+- [x] Weekly Life Story recap.
 
 ## P1 — Creative path
 

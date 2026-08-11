@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">City Steps</title>
+  <rect width="512" height="512" rx="112" fill="#111827"/>
+  <path d="M104 358h90v-78h86v-78h86v-78h42v276H104z" fill="#f6b84b"/>
+  <circle cx="154" cy="168" r="46" fill="#5ed5bd"/>
+  <path d="M147 156h14v69h-14zM126 177h56v14h-56z" fill="#111827"/>
+</svg>

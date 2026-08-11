@@ -6,9 +6,9 @@
       "name": "OpenStreetMap",
       "url": "https://www.openstreetmap.org/copyright",
       "license": "ODbL-1.0",
-      "status": "approved_candidate",
+      "status": "shipping",
       "runtime_public_service": false,
-      "notes": "Use database extracts; attribute OpenStreetMap contributors; keep ODbL-derived database layer separable. Public tile servers are not an offline/production backend."
+      "notes": "v0.1 ships a compact 2026-08-10 Overpass-derived snapshot of roads and building footprints for the reviewed prototype bounds. Attribute OpenStreetMap contributors; keep the ODbL-derived database layer separable. Public tile servers are not an offline/production backend."
     },
     {
       "name": "Overture Maps - Buildings",

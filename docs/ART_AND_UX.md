@@ -58,7 +58,7 @@ Use higher-fidelity 2D illustrated/animated portraits for dialogue/expressions i
 
 ### Region view
 
-High-level strategy: places, opportunities, commute lines, neighborhood labels, traffic/conditions, character locations.
+High-level strategy: places, opportunities, commute lines, neighborhood labels, traffic/conditions, character locations. On mobile this is the default portrait surface, with details in a bottom sheet.
 
 ### Neighborhood view
 
@@ -70,7 +70,7 @@ Closer context around a venue/building/block, character visible, interactables a
 
 ## Navigation
 
-Click/select destinations and activities. Route is visible. Character travels; player can follow, speed time, or manage other screens while travel completes.
+Tap/click destinations and activities. Route is visible. Character travels; player can follow, speed time, or manage other screens while travel completes. Every map action also exists in a reachable-places list; no action is hover-, drag-, right-click-, or long-press-only.
 
 ## HUD principles
 
@@ -105,7 +105,9 @@ Do not remove depth; organize it.
 Plan from first prototype for:
 
 - scalable UI/text
-- keyboard and mouse; controller mapping architecture
+- touch first, plus keyboard and mouse; controller mapping architecture later
+- 44×44 CSS-pixel minimum touch targets and safe-area inset support
+- semantic controls, logical focus order and a text/list equivalent for map content
 - high-contrast/color-blind-safe states
 - icons + text, not color alone
 - reduced motion/camera shake

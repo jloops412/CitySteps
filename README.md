@@ -37,8 +37,10 @@ Agents and contributors must read, in order:
 
 ## Technology direction
 
-- **Engine:** Godot 4.7.x, PC-first.
-- **Gameplay/simulation:** deterministic, data-driven systems; GDScript initially, with performance hotspots moved to GDExtension/native code only after profiling.
+- **Primary client:** mobile-first React + TypeScript + Vite progressive web app; responsive desktop layout from the same interaction hierarchy.
+- **Map runtime:** MapLibre GL JS rendering City Steps-hosted/versioned Region Pack assets with no public tile/API dependency during play.
+- **Gameplay/simulation:** deterministic, data-driven pure TypeScript package, isolated from React and rendering.
+- **Persistence:** local-first browser saves for v0.1; cloud services remain optional future infrastructure.
 - **Geodata build tooling:** Python, Pyrosm, OSMnx, GeoPandas/Shapely/PyProj and related permissively licensed tools.
 - **Real-world data:** OpenStreetMap plus reviewed supplemental sources such as Overture Maps, authoritative local GIS, USGS, Census, GTFS, and OpenHistoricalMap.
 - **World delivery:** versioned offline Region Packs; raw world-scale geodata does not belong in Git.
@@ -61,7 +63,18 @@ Build a **small but geographically real Pittsburgh slice** around Brookline / Do
 - visible real streets/terrain/building footprints
 - Life Story recap
 
-**Success criterion:** after seven game-days, a player can tell an interesting unscripted story about what happened. Do not expand the map until that is true.
+**Success criterion:** from a mobile or desktop browser, after seven game-days a player can tell an interesting unscripted story about what happened. Do not expand the map until that is true.
+
+## Run the playable web build
+
+Requires Node.js 22.12 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+The app is an installable PWA and uses a compact bundled map snapshot. Normal gameplay makes no live map requests.
 
 ## Project source licensing
 

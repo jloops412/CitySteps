@@ -1,0 +1,243 @@
+.city-map {
+  --map-ink: #17343a;
+  --map-surface: rgba(255, 250, 241, 0.94);
+  --map-accent: #c9861f;
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 22rem;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #e9e3d7;
+  color: var(--map-ink);
+  overscroll-behavior: contain;
+}
+
+.city-map__canvas {
+  position: absolute;
+  inset: 0;
+  opacity: var(--city-map-ready, 0);
+  transition: opacity 160ms ease-out;
+}
+
+.city-map .maplibregl-map,
+.city-map .maplibregl-canvas-container,
+.city-map .maplibregl-canvas {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.city-map .maplibregl-ctrl-top-right {
+  inset-block-start: max(0.5rem, env(safe-area-inset-top));
+  inset-inline-end: max(0.5rem, env(safe-area-inset-right));
+}
+
+.city-map .maplibregl-ctrl-group {
+  overflow: hidden;
+  border: 1px solid rgba(23, 52, 58, 0.18);
+  border-radius: 0.75rem;
+  background: var(--map-surface);
+  box-shadow: 0 0.25rem 1rem rgba(17, 42, 46, 0.12);
+}
+
+.city-map .maplibregl-ctrl-group button {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+.city-map .maplibregl-ctrl-group button:focus-visible,
+.city-map button:focus-visible {
+  outline: 3px solid #176f76;
+  outline-offset: -3px;
+}
+
+.city-map .maplibregl-ctrl-bottom-right {
+  inset-inline-end: max(0.25rem, env(safe-area-inset-right));
+  inset-block-end: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+.city-map .maplibregl-ctrl-attrib {
+  color: #293d40;
+  font: 600 0.6875rem/1.3 system-ui, sans-serif;
+  background: rgba(255, 250, 241, 0.88);
+}
+
+.city-map .maplibregl-ctrl-attrib a {
+  color: #174e56;
+}
+
+.city-map__state {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 70% 25%, rgba(94, 157, 161, 0.28), transparent 32%),
+    linear-gradient(145deg, #f3eee5, #ddd6c9);
+  color: var(--map-ink);
+  text-align: center;
+  font: 650 0.9375rem/1.35 system-ui, sans-serif;
+}
+
+.city-map__state--error span {
+  max-inline-size: 28rem;
+  font-weight: 450;
+}
+
+.city-map__state button {
+  min-inline-size: 7rem;
+  min-block-size: 2.75rem;
+  margin-block-start: 0.35rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  background: #174e56;
+  color: white;
+  font: 700 0.9375rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.city-map__loader {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 0.25rem solid rgba(23, 78, 86, 0.2);
+  border-block-start-color: #174e56;
+  border-radius: 50%;
+  animation: city-map-spin 800ms linear infinite;
+}
+
+.city-map__selection {
+  position: absolute;
+  z-index: 2;
+  inset-inline: max(0.75rem, env(safe-area-inset-left))
+    max(0.75rem, env(safe-area-inset-right));
+  inset-block-end: max(1.75rem, calc(env(safe-area-inset-bottom) + 1rem));
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-inline-size: 28rem;
+  min-block-size: 3.25rem;
+  margin-inline: auto;
+  border: 1px solid rgba(23, 52, 58, 0.16);
+  border-radius: 0.875rem;
+  padding: 0.65rem 0.875rem;
+  background: var(--map-surface);
+  box-shadow: 0 0.5rem 1.5rem rgba(17, 42, 46, 0.16);
+  pointer-events: none;
+  font: 500 0.875rem/1.25 system-ui, sans-serif;
+}
+
+.city-map__selection > span:last-child {
+  display: grid;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.city-map__selection strong,
+.city-map__selection small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.city-map__selection small {
+  color: #56686b;
+  font-size: 0.75rem;
+}
+
+.city-map__selection-dot {
+  flex: 0 0 auto;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border: 0.15rem solid white;
+  border-radius: 50%;
+  background: var(--map-accent);
+  box-shadow: 0 0 0 0.125rem #17343a;
+}
+
+/*
+ * Keyboard/screen-reader equivalent to canvas markers. It stays off-canvas
+ * until focused, then becomes a usable compact destination panel.
+ */
+.city-map__a11y-nav {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: max(0.5rem, env(safe-area-inset-top));
+  inset-inline-start: max(0.5rem, env(safe-area-inset-left));
+  display: grid;
+  gap: 0.25rem;
+  inline-size: min(18rem, calc(100% - 5rem));
+  max-block-size: min(22rem, calc(100% - 2rem));
+  overflow: auto;
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  background: var(--map-surface);
+  box-shadow: 0 0.5rem 1.5rem rgba(17, 42, 46, 0.18);
+  transform: translateX(calc(-100% - 2rem));
+}
+
+.city-map__a11y-nav:focus-within {
+  transform: none;
+}
+
+.city-map__a11y-nav strong {
+  padding: 0.45rem 0.5rem 0.25rem;
+  font: 750 0.875rem/1.2 system-ui, sans-serif;
+}
+
+.city-map__a11y-nav button {
+  min-block-size: 2.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  background: transparent;
+  color: var(--map-ink);
+  text-align: start;
+  font: 600 0.8125rem/1.25 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.city-map__a11y-nav button:hover,
+.city-map__a11y-nav button[aria-pressed="true"] {
+  background: #ead7b4;
+}
+
+.city-map__player-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes city-map-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (min-width: 48rem) {
+  .city-map__selection {
+    inset-inline-start: 1rem;
+    inset-inline-end: auto;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-map__canvas {
+    transition: none;
+  }
+
+  .city-map__loader {
+    animation: none;
+    border-block-start-color: rgba(23, 78, 86, 0.2);
+    background: #174e56;
+  }
+}

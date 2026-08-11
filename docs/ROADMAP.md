@@ -2,7 +2,7 @@
 
 Roadmap principle: **prove fun before breadth; prove pack architecture before licensed creators; prove offline real-map pipeline before live services.**
 
-## Phase 0 — Foundation (current)
+## Phase 0 — Foundation (complete for v0.1)
 
 Goals:
 
@@ -13,10 +13,11 @@ Goals:
 - licensing/provenance inventory
 - CI validation
 - fictional-character-first policy
+- mobile-first web/PWA architecture and deterministic TypeScript simulation boundary
 
 Exit: agents can implement without re-litigating the game's identity.
 
-## Phase 1 — Real Map Technical Spike
+## Phase 1 — Real Map Technical Spike (compact v0.1 slice shipping)
 
 Area: small Brookline/Dormont/Beechview bounding region.
 
@@ -31,11 +32,13 @@ Build:
 - region/neighborhood/local camera LOD
 - attribution manifest
 
-Exit: user can visually recognize the geography and click a real route between known places.
+v0.1 overlap: a compact, source-traceable road/building snapshot ships with the seven-day game so geography and the life loop can be tested together. Terrain, richer routing and the repeatable PBF pipeline remain Phase 1 work.
 
-Do **not** add broad life simulation until map pipeline is repeatable via CLI.
+Exit: user can visually recognize the geography and tap/click a real route between known places.
 
-## Phase 2 — Seven-Day Life Prototype
+Do **not** add broad life simulation or map breadth until the pipeline is repeatable via CLI. The narrowly scoped seven-day system is the deliberate exception approved by CSD-021.
+
+## Phase 2 — Seven-Day Life Prototype (v0.1)
 
 One fictional protagonist.
 
@@ -146,7 +149,7 @@ Broader region + polish:
 - challenge seeds
 - share cards/recaps
 - accessibility
-- Steam packaging/telemetry privacy
+- web distribution/PWA packaging and telemetry privacy; Steam packaging is optional later
 - partner-ready business layer
 
 ## Phase 10 — Second Region: DMV / Loudoun
@@ -159,7 +162,7 @@ If Loudoun requires Pittsburgh-specific core changes, the architecture failed. F
 
 - creator campaigns
 - partner real-world events
-- optional companion/mobile/AR features
+- optional native companion/AR features; the primary web client is already mobile-first
 - community/mod packs
 - multiplayer/shared households/businesses if single-player foundation remains strong
 - additional countries and localization

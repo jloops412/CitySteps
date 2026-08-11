@@ -2,22 +2,22 @@
   "schema_version": 1,
   "region_id": "region.pittsburgh",
   "name": "Pittsburgh / Southwestern Pennsylvania",
-  "version": "0.0.1-dev",
-  "source_snapshot_date": "TBD",
+  "version": "0.1.0",
+  "source_snapshot_date": "2026-08-10",
   "coordinate_system": {
     "source": "EPSG:4326",
-    "projected_crs": null,
-    "origin_lat": null,
-    "origin_lon": null,
+    "projected_crs": "EPSG:32617",
+    "origin_lat": 40.3995,
+    "origin_lon": -80.0215,
     "runtime_units": "meters"
   },
   "bounds": {
-    "min_lon": -80.1,
-    "min_lat": 40.35,
-    "max_lon": -79.9,
-    "max_lat": 40.5
+    "min_lon": -80.038,
+    "min_lat": 40.389,
+    "max_lon": -80.005,
+    "max_lat": 40.41
   },
-  "layers": [],
+  "layers": ["open_geodata/prototype_map.json"],
   "attribution_manifest": "attribution.json",
-  "notes": "Placeholder bounds only. Region Builder spike must replace with reviewed prototype polygon/bounds and source snapshot."
+  "notes": "Compact v0.1 build-time snapshot for the Brookline / Dormont / Beechview mobile web slice. It is not a public tile or API dependency."
 }

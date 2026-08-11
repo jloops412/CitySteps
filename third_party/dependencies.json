@@ -7,9 +7,49 @@
       "name": "Godot Engine",
       "upstream": "https://github.com/godotengine/godot",
       "license": "MIT",
-      "status": "approved_engine",
+      "status": "archived_runtime_spike",
       "target": "4.7.x",
-      "notes": "Include Godot MIT notice/third-party notices in distributed product credits."
+      "notes": "Superseded as the primary runtime by CSD-021. Include its notice only if any Godot distribution resumes."
+    },
+    {
+      "name": "React and React DOM",
+      "upstream": "https://github.com/facebook/react",
+      "license": "MIT",
+      "status": "shipping",
+      "target": "19.2.x",
+      "notes": "Responsive web client UI."
+    },
+    {
+      "name": "Vite",
+      "upstream": "https://github.com/vitejs/vite",
+      "license": "MIT",
+      "status": "shipping_build_tool",
+      "target": "8.2.x",
+      "notes": "Development and production web build tooling."
+    },
+    {
+      "name": "TypeScript",
+      "upstream": "https://github.com/microsoft/TypeScript",
+      "license": "Apache-2.0",
+      "status": "shipping_build_tool",
+      "target": "7.0.x",
+      "notes": "Typed simulation and client source compiler."
+    },
+    {
+      "name": "MapLibre GL JS",
+      "upstream": "https://github.com/maplibre/maplibre-gl-js",
+      "license": "BSD-3-Clause",
+      "status": "shipping",
+      "target": "6.3.x",
+      "notes": "Renders City Steps-hosted Region Pack GeoJSON; no live public basemap dependency."
+    },
+    {
+      "name": "vite-plugin-pwa",
+      "upstream": "https://github.com/vite-pwa/vite-plugin-pwa",
+      "license": "MIT",
+      "status": "shipping_build_tool",
+      "target": "1.3.x",
+      "notes": "PWA manifest and Workbox-backed precache generation for local application assets."
     },
     {
       "name": "Pyrosm",
