@@ -1,0 +1,22 @@
+name: Validate foundation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate JSON, pack policy, and continuity files
+        run: python tools/validate_repo.py
+      - name: Compile Python tooling
+        run: python -m compileall -q tools/region-builder/src tools/validate_repo.py

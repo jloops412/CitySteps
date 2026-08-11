@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "region_id": "region.pittsburgh",
+  "name": "Pittsburgh / Southwestern Pennsylvania",
+  "version": "0.0.1-dev",
+  "source_snapshot_date": "TBD",
+  "coordinate_system": {
+    "source": "EPSG:4326",
+    "projected_crs": null,
+    "origin_lat": null,
+    "origin_lon": null,
+    "runtime_units": "meters"
+  },
+  "bounds": {
+    "min_lon": -80.1,
+    "min_lat": 40.35,
+    "max_lon": -79.9,
+    "max_lat": 40.5
+  },
+  "layers": [],
+  "attribution_manifest": "attribution.json",
+  "notes": "Placeholder bounds only. Region Builder spike must replace with reviewed prototype polygon/bounds and source snapshot."
+}

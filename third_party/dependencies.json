@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "project_source_license": "UNLICENSED_ALL_RIGHTS_RESERVED_PENDING_OWNER_DECISION",
+  "reviewed_on": "2026-08-10",
+  "dependencies": [
+    {
+      "name": "Godot Engine",
+      "upstream": "https://github.com/godotengine/godot",
+      "license": "MIT",
+      "status": "approved_engine",
+      "target": "4.7.x",
+      "notes": "Include Godot MIT notice/third-party notices in distributed product credits."
+    },
+    {
+      "name": "Pyrosm",
+      "upstream": "https://github.com/pyrosm/pyrosm",
+      "license": "MIT",
+      "status": "approved_tooling_candidate",
+      "target": ">=0.12.0",
+      "notes": "Offline Region Builder PBF ingestion."
+    },
+    {
+      "name": "OSMnx",
+      "upstream": "https://github.com/gboeing/osmnx",
+      "license": "MIT",
+      "status": "approved_tooling_candidate",
+      "target": ">=2.1.0",
+      "notes": "Network analysis/QA; local extracts preferred for bulk builds."
+    },
+    {
+      "name": "OSM2World",
+      "upstream": "https://github.com/tordanik/OSM2World",
+      "license": "MIT",
+      "status": "evaluate",
+      "notes": "Offline OSM-to-3D/glTF accelerator/reference."
+    },
+    {
+      "name": "Valhalla",
+      "upstream": "https://github.com/valhalla/valhalla",
+      "license": "MIT",
+      "status": "evaluate_later",
+      "notes": "Potential multimodal routing engine."
+    },
+    {
+      "name": "A/B Street",
+      "upstream": "https://github.com/a-b-street/abstreet",
+      "license": "Apache-2.0",
+      "status": "reference_selective_reuse",
+      "notes": "Traffic/import architecture; selective reuse only if value exceeds integration cost."
+    },
+    {
+      "name": "PMTiles",
+      "upstream": "https://github.com/protomaps/PMTiles",
+      "license": "BSD-3-Clause",
+      "status": "approved_tooling_candidate",
+      "notes": "Region Studio/debug/web map packaging."
+    },
+    {
+      "name": "MapLibre GL JS",
+      "upstream": "https://github.com/maplibre/maplibre-gl-js",
+      "license": "BSD-3-Clause",
+      "status": "approved_tooling_candidate",
+      "notes": "Region Studio/web map visualization."
+    },
+    {
+      "name": "Geodot plugin",
+      "upstream": "https://github.com/boku-ilen/geodot-plugin",
+      "license": "GPL-3.0",
+      "status": "reference_only",
+      "notes": "Do not embed without explicit licensing-strategy change/legal review."
+    }
+  ]
+}

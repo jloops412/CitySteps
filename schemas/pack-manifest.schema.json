@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://citysteps.local/schemas/pack-manifest.schema.json",
+  "title": "City Steps Pack Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "kind", "name", "version", "content_rating", "dependencies", "rights"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"},
+    "kind": {"enum": ["region", "era", "culture", "character", "creator", "campaign", "business_partner", "event", "cosmetic"]},
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$"},
+    "description": {"type": "string"},
+    "content_rating": {"enum": ["general", "teen", "mature", "unrated_internal"]},
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "version_range"],
+        "properties": {
+          "id": {"type": "string"},
+          "version_range": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "generative_ai_policy": {"enum": ["not_applicable", "prohibited", "source_only", "editorial_assist", "generative_with_review"]},
+    "entrypoints": {"type": "object"},
+    "rights": {
+      "type": "object",
+      "required": ["classification"],
+      "properties": {
+        "classification": {"enum": ["original_fictional", "open_data", "licensed", "mixed", "internal_placeholder"]},
+        "provenance_records": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    }
+  }
+}
