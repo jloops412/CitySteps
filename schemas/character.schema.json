@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://citysteps.local/schemas/character.schema.json",
+  "title": "City Steps Character Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "fictionality", "display_name", "aptitudes", "tags", "rights"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "id": {"type": "string", "minLength": 1},
+    "fictionality": {"enum": ["fictional", "real_person", "licensed_character"]},
+    "display_name": {"type": "string", "minLength": 1},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "aptitudes": {
+      "type": "object",
+      "required": ["grit", "insight", "creativity", "presence", "pace", "precision"],
+      "properties": {
+        "grit": {"type": "number", "minimum": 0, "maximum": 100},
+        "insight": {"type": "number", "minimum": 0, "maximum": 100},
+        "creativity": {"type": "number", "minimum": 0, "maximum": 100},
+        "presence": {"type": "number", "minimum": 0, "maximum": 100},
+        "pace": {"type": "number", "minimum": 0, "maximum": 100},
+        "precision": {"type": "number", "minimum": 0, "maximum": 100}
+      },
+      "additionalProperties": false
+    },
+    "expression_set": {"type": ["string", "null"]},
+    "interaction_ids": {"type": "array", "items": {"type": "string"}},
+    "starting_items": {"type": "array", "items": {"type": "string"}},
+    "rights": {
+      "type": "object",
+      "required": ["classification"],
+      "properties": {
+        "classification": {"enum": ["original_fictional", "licensed", "internal_placeholder"]},
+        "provenance_records": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"fictionality": {"enum": ["real_person", "licensed_character"]}}},
+      "then": {
+        "properties": {
+          "rights": {
+            "required": ["classification", "provenance_records"],
+            "properties": {"provenance_records": {"minItems": 1}}
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "citysteps-region-builder"
+version = "0.0.1"
+description = "Offline geodata ingestion/build tooling for City Steps Region Packs"
+requires-python = ">=3.11"
+dependencies = [
+  "pyrosm>=0.12.0",
+  "osmnx>=2.1.0",
+  "geopandas>=1.0",
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "pydantic>=2.0",
+  "jsonschema>=4.0",
+  "duckdb>=1.0",
+  "rasterio>=1.3",
+  "requests>=2.31"
+]
+
+[project.scripts]
+citysteps-region = "citysteps_region_builder.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/citysteps_region_builder"]

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "character.fictional_starters",
+  "kind": "character",
+  "name": "Fictional Starter Characters",
+  "version": "0.0.1-dev",
+  "description": "Wave 1 fictional presets used to prove meaningful character differentiation before any real creator pack.",
+  "content_rating": "general",
+  "dependencies": [],
+  "generative_ai_policy": "not_applicable",
+  "entrypoints": {},
+  "rights": {
+    "classification": "original_fictional",
+    "provenance_records": []
+  }
+}

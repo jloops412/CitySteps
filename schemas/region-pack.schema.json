@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://citysteps.local/schemas/region-pack.schema.json",
+  "title": "City Steps Region Pack Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "region_id", "name", "version", "source_snapshot_date", "coordinate_system", "bounds", "layers", "attribution_manifest"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "region_id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string"},
+    "source_snapshot_date": {"type": "string"},
+    "coordinate_system": {
+      "type": "object",
+      "required": ["source", "runtime_units"],
+      "properties": {
+        "source": {"type": "string"},
+        "projected_crs": {"type": ["string", "null"]},
+        "origin_lat": {"type": ["number", "null"]},
+        "origin_lon": {"type": ["number", "null"]},
+        "runtime_units": {"const": "meters"}
+      },
+      "additionalProperties": false
+    },
+    "bounds": {
+      "type": "object",
+      "required": ["min_lon", "min_lat", "max_lon", "max_lat"],
+      "properties": {
+        "min_lon": {"type": "number"},
+        "min_lat": {"type": "number"},
+        "max_lon": {"type": "number"},
+        "max_lat": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "layers": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "attribution_manifest": {"type": "string"},
+    "notes": {"type": "string"}
+  }
+}

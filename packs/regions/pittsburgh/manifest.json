@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "region.pittsburgh",
+  "kind": "region",
+  "name": "Pittsburgh / Southwestern Pennsylvania",
+  "version": "0.0.1-dev",
+  "description": "Flagship Region Pack. Current repository content is metadata/scaffolding only; large generated geodata is built outside Git.",
+  "content_rating": "general",
+  "dependencies": [],
+  "generative_ai_policy": "not_applicable",
+  "entrypoints": {
+    "region_metadata": "region.json"
+  },
+  "rights": {
+    "classification": "mixed",
+    "provenance_records": []
+  }
+}

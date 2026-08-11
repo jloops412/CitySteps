@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-08-10",
+  "sources": [
+    {
+      "name": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0",
+      "status": "approved_candidate",
+      "runtime_public_service": false,
+      "notes": "Use database extracts; attribute OpenStreetMap contributors; keep ODbL-derived database layer separable. Public tile servers are not an offline/production backend."
+    },
+    {
+      "name": "Overture Maps - Buildings",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "license": "ODbL-1.0",
+      "status": "approved_candidate",
+      "notes": "Retain release and source attribution."
+    },
+    {
+      "name": "Overture Maps - Divisions",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "license": "ODbL-1.0",
+      "status": "approved_candidate",
+      "notes": "Useful global administrative/settlement hierarchy input."
+    },
+    {
+      "name": "Overture Maps - Transportation",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "license": "ODbL-1.0",
+      "status": "approved_candidate",
+      "notes": "Contains OSM and TomTom-sourced transport data under Overture terms/attribution."
+    },
+    {
+      "name": "Overture Maps - Places",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "license": "MIXED_PERMISSIVE",
+      "status": "approved_candidate_with_source_tracking",
+      "notes": "Sources include CC0, CDLA-Permissive-2.0, Apache-2.0. Retain source provenance."
+    },
+    {
+      "name": "Overture Maps - Addresses",
+      "url": "https://docs.overturemaps.org/guides/addresses/",
+      "license": "SOURCE_SPECIFIC_PERMISSIVE",
+      "status": "evaluate",
+      "notes": "Theme is alpha in 2026 and carries many source-specific terms/attributions."
+    },
+    {
+      "name": "USGS 3DEP",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "US_PUBLIC_DOMAIN_OR_NO_USE_RESTRICTIONS_VERIFY_PRODUCT",
+      "status": "approved_candidate",
+      "notes": "Preferred U.S. terrain/elevation source; record exact product snapshot."
+    },
+    {
+      "name": "U.S. Census TIGER/Line",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "license": "US_GOVERNMENT_DATA_VERIFY_DATASET",
+      "status": "approved_candidate",
+      "notes": "Geographic identifiers/boundaries/statistical joins."
+    },
+    {
+      "name": "GTFS feeds",
+      "url": "https://gtfs.org/",
+      "license": "PROVIDER_SPECIFIC",
+      "status": "evaluate_per_agency",
+      "notes": "GTFS is a specification; each feed publisher's terms must be recorded."
+    },
+    {
+      "name": "OpenHistoricalMap",
+      "url": "https://www.openhistoricalmap.org/copyright",
+      "license": "CC0-1.0_DEFAULT_WITH_PER_FEATURE_EXCEPTIONS",
+      "status": "approved_candidate",
+      "notes": "Preferred Era Pack source; inspect feature-level license tags."
+    },
+    {
+      "name": "Local/State GIS",
+      "url": null,
+      "license": "DATASET_SPECIFIC",
+      "status": "evaluate_per_dataset",
+      "notes": "Often best authoritative source for neighborhoods, parcels, infrastructure; never assume open-data portal equals unrestricted commercial reuse."
+    }
+  ]
+}

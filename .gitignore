@@ -1,0 +1,41 @@
+# Godot
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+
+# Runtime/build output
+build/
+dist/
+.cache/
+*.log
+
+# Large/generated geodata - never commit raw region datasets
+/data/
+/geodata/
+*.osm.pbf
+*.osh.pbf
+*.pmtiles
+*.mbtiles
+*.gpkg
+*.parquet
+*.geoparquet
+*.tif
+*.tiff
+*.dem
+*.regionpack
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

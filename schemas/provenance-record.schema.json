@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://citysteps.local/schemas/provenance-record.schema.json",
+  "title": "City Steps Provenance Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "subject_type", "source", "rights_basis", "approval_status"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "id": {"type": "string", "minLength": 1},
+    "subject_type": {"enum": ["geodata", "code", "asset", "real_person", "creator_character", "brand", "music", "historical_fact", "other"]},
+    "subject_id": {"type": ["string", "null"]},
+    "source": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": {"type": "string"},
+        "uri": {"type": ["string", "null"]},
+        "date": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"]},
+        "excerpt_or_locator": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "rights_basis": {"type": "string", "minLength": 1},
+    "license_spdx": {"type": ["string", "null"]},
+    "allowed_scope": {"type": ["string", "null"]},
+    "generative_ai_policy": {"enum": ["not_applicable", "prohibited", "source_only", "editorial_assist", "generative_with_review"]},
+    "approval_status": {"enum": ["draft", "source_verified", "rights_reviewed", "creator_review", "approved", "rejected", "withdrawn"]},
+    "approved_by": {"type": ["string", "null"]},
+    "approved_at": {"type": ["string", "null"]},
+    "content_rating": {"enum": ["general", "teen", "mature", "unrated_internal"]},
+    "notes": {"type": "string"}
+  }
+}
