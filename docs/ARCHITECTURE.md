@@ -13,14 +13,12 @@ No layer should own responsibilities belonging to another.
 ## 2. Runtime modules
 
 ```text
-Godot client
+Web client (React + TypeScript PWA)
 ├── Presentation
-│   ├── region view
-│   ├── neighborhood view
-│   ├── local view
+│   ├── MapLibre region/neighborhood/local views
 │   ├── character portraits/expressions
-│   └── UI/audio
-├── Simulation Core
+│   └── responsive touch/keyboard UI and audio
+├── Simulation package (framework-independent TypeScript)
 │   ├── clock/calendar
 │   ├── people/households
 │   ├── economy
@@ -34,7 +32,7 @@ Godot client
 ├── Region Runtime
 │   ├── GeoGraph
 │   ├── travel graph
-│   ├── map chunks/LOD
+│   ├── GeoJSON/PMTiles chunks/LOD
 │   ├── terrain/building assets
 │   └── place/entity indexes
 ├── Content Runtime
@@ -43,14 +41,14 @@ Godot client
 │   ├── conditions/effects
 │   ├── localization
 │   └── rights/provenance gates
-└── Save / telemetry / replay journal
+└── Browser save / optional telemetry boundary / replay journal
 ```
 
-## 3. Engine choice
+## 3. Runtime choice
 
-Use current stable **Godot 4.7.x** for the PC-first client. Begin with GDScript for orchestration and simulation because iteration speed is more valuable than theoretical native performance at prototype scale.
+Use a mobile-first **React + TypeScript + Vite PWA** for the primary client. MapLibre GL JS renders versioned Region Pack data that City Steps ships itself. The same interaction hierarchy responsively expands into desktop side rails instead of maintaining a separate desktop product.
 
-Simulation code should avoid unnecessary Node/scene dependencies: prefer `RefCounted`/data objects and explicit state. Profile before moving hotspots to C++/Rust/C# GDExtension/native modules.
+Simulation code is a pure TypeScript package with explicit immutable state transitions and no React, DOM or MapLibre dependency. Profile before introducing native/WASM hotspots. The former Godot skeleton is historical scaffolding after CSD-021, not an authoritative second runtime.
 
 ## 4. Determinism
 
@@ -115,7 +113,7 @@ A `Place` is an address/POI/building/venue/stop/etc. that can belong to one or m
 
 ## 8. Coordinate architecture
 
-Authoritative source coordinates remain geographic (WGS84/source CRS). Runtime uses meter-based local coordinates.
+Authoritative source coordinates remain geographic (WGS84/source CRS). Web map presentation consumes WGS84 pack assets; derived routing and simulation costs use meters.
 
 For each Region Pack:
 
@@ -123,10 +121,8 @@ For each Region Pack:
 2. preserve source lat/lon and source IDs;
 3. transform to meter coordinates during build;
 4. subtract a region/chunk origin;
-5. use chunk-local coordinates for rendering/physics;
-6. rebase/floating-origin in local view if region extent would cause precision loss.
-
-Godot units are treated as meters.
+5. emit web-runtime GeoJSON/PMTiles plus projected routing metadata;
+6. retain source IDs and transforms so later renderers can use chunk-local/floating origins where needed.
 
 ## 9. World LOD
 
@@ -189,7 +185,7 @@ Pack upgrades need migration hooks. Never silently invalidate long saves.
 
 Weather/live events/partner feeds, if added later, must enter through a `LiveOverlay` boundary. The offline/base game remains fully playable without external APIs.
 
-Live overlays are cached, optional, privacy-conscious, and not part of deterministic challenge seeds unless snapshotted.
+Live overlays are cached, optional, privacy-conscious, and not part of deterministic challenge seeds unless snapshotted. The v0.1 service worker caches only City Steps-owned build assets; it does not cache or prefetch public map services.
 
 ## 14. Multiplayer
 

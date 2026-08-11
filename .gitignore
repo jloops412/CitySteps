@@ -9,6 +9,8 @@ build/
 dist/
 .cache/
 *.log
+node_modules/
+apps/web/public/packs/
 
 # Large/generated geodata - never commit raw region datasets
 /data/

@@ -3,13 +3,14 @@
   "id": "region.pittsburgh",
   "kind": "region",
   "name": "Pittsburgh / Southwestern Pennsylvania",
-  "version": "0.0.1-dev",
-  "description": "Flagship Region Pack. Current repository content is metadata/scaffolding only; large generated geodata is built outside Git.",
+  "version": "0.1.0",
+  "description": "Flagship Region Pack with a compact, offline-capable Brookline / Dormont / Beechview prototype snapshot.",
   "content_rating": "general",
   "dependencies": [],
   "generative_ai_policy": "not_applicable",
   "entrypoints": {
-    "region_metadata": "region.json"
+    "region_metadata": "region.json",
+    "prototype_map": "open_geodata/prototype_map.json"
   },
   "rights": {
     "classification": "mixed",
