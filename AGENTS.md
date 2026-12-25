@@ -74,3 +74,7 @@ Do not create parallel competing architectures without documenting why.
 ## 10. Scope discipline
 
 Do not build all Pittsburgh first. Prove the seven-day vertical slice. Deep universal systems beat hundreds of shallow bespoke systems.
+
+## Shared engineering workflow
+
+Read [docs/engineering-workflow.md](docs/engineering-workflow.md) for bounded implementation, risk-scaled verification, branch coordination and release evidence. Existing project-specific requirements and release gates above remain controlling. Do not treat this workflow as authorization to build or deploy outside the current issue.
